@@ -57,3 +57,115 @@ Pourquoi ? Même si MongoDB séduit par sa souplesse pour les étapes, l'applica
 
 **Le verdict pour le projet : OpenStreetMap (Leaflet + Nominatim)**  
 Pourquoi ? Dans le cadre d'une SAE, privilégier une solution open source sans risque de dépassement de facturation est un choix responsable. Pour la fonctionnalité du selfie quotidien (une requête par jour par voyageur), la limite de débit de Nominatim n'est absolument pas un problème, et la légèreté de la bibliothèque Leaflet sur mobile garantit une excellente fluidité dans la PWA.
+
+## Assistant du tableau de bord
+
+La cliente veut, sur le tableau de bord, un assistant qui répond à l'écrit comme à la voix à trois questions simples :
+
+1. Ce qu'il reste à payer aujourd'hui.
+2. La prochaine étape ou activité.
+3. La route qui reste à faire aujourd'hui.
+
+### Compréhension de la question : mots-clés dans le front
+
+| Option étudiée | Verdict |
+| -: | :- |
+| **A. Mots-clés dans le front (Vue)** | **Retenue** |
+| B. IA générative avec outils (API Claude appelée par Spring Boot) | Écartée |
+| C. Hybride (A, puis B si aucune intention n'est reconnue) | Écartée |
+
+**Le verdict pour le projet : A, les mots-clés dans le front**  
+Pourquoi ?
+
+- **Confidentialité :** la question et les données de budget ne quittent pas l'app et notre serveur. Aucune donnée personnelle n'est confiée à un service d'IA, donc pas de sous-traitant de plus à déclarer au titre du RGPD.
+- **Juste par construction :** les questions demandées sont fermées. Une fois l'intention reconnue, la réponse est calculée à partir de nos données, sans risque d'erreur ou d'invention.
+- **Sans coût ni clé :** pas d'abonnement, pas de facturation à l'usage, pas de clé secrète à protéger.
+- **Rapide et hors ligne :** la réponse est immédiate. Le budget et la prochaine étape restent disponibles sans réseau, à partir des données déjà chargées, comme le reste de la PWA.
+- **Testable :** une table de mots-clés et trois fonctions de calcul se couvrent par des tests unitaires classiques, avec des résultats reproductibles.
+
+**Limite acceptée :** l'assistant ne comprend que les questions prévues. Une question hors champ reçoit la liste de ce qu'il sait faire, et les suggestions cliquables guident l'utilisateur.
+
+**Évolution possible :** les trois fonctions de calcul (budget du jour, prochaine étape, route restante) pourraient plus tard servir d'outils à une IA (option C) sans être réécrites, si le projet obtient une clé et que la confidentialité est traitée.
+
+**Sources :**
+
+- CNIL, [Travailler avec un sous-traitant](https://www.cnil.fr/fr/sous-traitant) : un prestataire qui traite des données pour notre compte doit être encadré par un contrat (article 28 du RGPD).
+- CNIL, [Déployer une IA générative](https://www.cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions) : vérifier ce qui sort de l'app avant d'appeler un service d'IA.
+- CNIL, [Chatbots : les conseils de la CNIL](https://www.cnil.fr/fr/chatbots-les-conseils-de-la-cnil-pour-respecter-les-droits-des-personnes) : règles à suivre quand un assistant traite des données personnelles.
+
+### Voix : Web Speech API du navigateur
+
+| Critères | Web Speech API (navigateur) | Service de transcription côté serveur (Whisper ou équivalent) |
+| -: | :- | :- |
+| **Coût** | **Nul :** intégré au navigateur. | Payant à l'usage, en plus de l'hébergement. |
+| **Données** | **Reste dans le navigateur :** aucune donnée de plus chez nous. | Audio envoyé à un tiers : sous-traitant à déclarer. |
+| **Code à écrire** | **Aucun serveur :** `SpeechRecognition` et `speechSynthesis` en quelques lignes. | Un endpoint, un stockage temporaire et une gestion d'erreurs à ajouter. |
+| **Compatibilité** | Bonne : présente sur Chrome, Edge et Safari. Sur Firefox, la reconnaissance vocale reste limitée. | Identique partout, mais dépend du réseau. |
+
+**Le verdict pour le projet : Web Speech API**  
+Pourquoi ? Reconnaissance (`SpeechRecognition`) pour poser la question, synthèse (`speechSynthesis`) pour lire la réponse. C'est intégré au navigateur, gratuit, sans dépendance ni serveur à ajouter.
+
+**Écartée :** un service de transcription (Whisper ou équivalent) appelé par le backend. Il est payant, demande d'envoyer l'audio à un tiers et ajoute du code serveur.
+
+**Limites acceptées :**
+
+- Chaque navigateur choisit comment il transcrit la voix. Certains le font sur l'appareil, d'autres via un service en ligne. C'est dit à l'utilisateur au premier usage du micro : « La voix passe par le service de reconnaissance de ton navigateur. »
+- Si le navigateur ne sait pas reconnaître la voix, le bouton Micro est grisé.
+- Le texte reste le mode par défaut. La voix est un plus, pas un passage obligé.
+- La synthèse vocale fonctionne en local, sur tous les navigateurs courants.
+
+**Sources :**
+
+- MDN, [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) : interface de reconnaissance vocale.
+- MDN, [SpeechSynthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) : interface de synthèse vocale.
+- MDN, [Using the Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) : exemples et limites par navigateur.
+- MDN, [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) : compatibilité des navigateurs.
+
+### Route restante : géolocalisation et itinéraire Google Maps
+
+| Critères | Position réelle + itinéraire Google Maps | Estimation à partir des seules étapes prévues |
+| -: | :- | :- |
+| **Justesse de la distance** | **Bonne :** part de l'endroit où se trouve réellement le tripeur. | **Approximative :** suppose que le tripeur est sur la dernière étape prévue. |
+| **Cohérence avec le reste de l'app** | **Totale :** distance identique à celle que l'utilisateur verra ensuite dans Maps. | Aucun lien avec le guidage existant. |
+| **Hors ligne** | Non : du réseau, et l'assistant le dit. | Oui, mais avec une distance fausse. |
+| **Coût et clé** | Clé API Google, gardée côté serveur, appelée par Spring Boot. | Aucun. |
+
+**Le verdict pour le projet : `navigator.geolocation` + itinéraire Google Maps via Spring Boot**  
+Pourquoi ?
+
+- **Position :** API de géolocalisation du navigateur, avec l'accord de l'utilisateur, comme le demande déjà notre page RGPD.
+- **Itinéraire :** calcul Google Maps (Directions ou Routes API) depuis la position, par les étapes restantes du jour, jusqu'à l'hébergement du soir.
+- **Cohérence :** l'app guide déjà le tripeur avec Google Maps (« Y aller », mode navigation). La distance annoncée par l'assistant correspond donc à celle que l'utilisateur verra ensuite dans Maps.
+
+**Écartée :** une estimation à partir des seules étapes prévues, sans GPS. Elle est plus simple et marche hors ligne, mais ignore l'endroit où se trouve réellement le tripeur.
+
+**Limites acceptées :**
+
+- La position est envoyée à Google pour le calcul. C'est cohérent avec l'usage de Google Maps déjà fait par l'app.
+- Il faut du réseau, sinon l'assistant le dit.
+- Il faut une clé API Google, gardée côté serveur et appelée par Spring Boot, jamais exposée dans le front.
+
+**Sources :**
+
+- MDN, [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) : `navigator.geolocation`, accord de l'utilisateur.
+- W3C, [Geolocation API Specification](https://www.w3.org/TR/geolocation/) : standard et règle de consentement.
+- Google Maps Platform, [Routes API](https://developers.google.com/maps/documentation/routes) : calcul d'itinéraire.
+- Google Maps Platform, [Security guidance](https://developers.google.com/maps/api-security-best-practices) : les clés d'API web restent un secret partagé entre le serveur et Google, jamais dans le code du navigateur.
+- Google Maps Platform, [Tarifs Google Maps Platform](https://developers.google.com/maps/billing-and-pricing/pricing#routes) : 10 000 requêtes d'itinéraire gratuites par mois, puis 5 $ pour 1 000.
+
+**Articulation avec Leaflet :** les deux outils ne font pas la même chose. Leaflet et OpenStreetMap affichent la carte et donnent le nom du lieu du selfie. Google Maps calcule l'itinéraire et ouvre la navigation. La clé Google ne sort pas du serveur.
+
+### Ce qui n'est pas stocké
+
+La conversation n'est ni enregistrée en base ni conservée dans le navigateur : elle est effacée à la fermeture de l'assistant. Il n'y a donc aucune nouvelle donnée personnelle à stocker, ni table MySQL à ajouter.
+
+### Récapitulatif de l'assistant
+
+| Besoin | Techno | Raison principale |
+| -: | :- | :- |
+| Comprendre la question | Mots-clés dans le front (Vue) | Confidentialité, exactitude, coût nul |
+| Écouter | Web Speech API, `SpeechRecognition` | Intégrée au navigateur, gratuite |
+| Répondre à voix haute | Web Speech API, `speechSynthesis` | Locale, gratuite |
+| Position | `navigator.geolocation` | Standard du navigateur |
+| Route restante | Itinéraire Google Maps via Spring Boot | Cohérent avec le guidage existant, clé protégée |
+| Données de réponse | Endpoints Spring Boot existants + MySQL | Rien de nouveau à stocker |
