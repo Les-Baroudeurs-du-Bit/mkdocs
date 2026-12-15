@@ -87,6 +87,12 @@ Pourquoi ?
 
 **Évolution possible :** les trois fonctions de calcul (budget du jour, prochaine étape, route restante) pourraient plus tard servir d'outils à une IA (option C) sans être réécrites, si le projet obtient une clé et que la confidentialité est traitée.
 
+**Sources :**
+
+- CNIL, [Travailler avec un sous-traitant](https://www.cnil.fr/fr/sous-traitant) : un prestataire qui traite des données pour notre compte doit être encadré par un contrat (article 28 du RGPD).
+- CNIL, [Déployer une IA générative](https://www.cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions) : vérifier ce qui sort de l'app avant d'appeler un service d'IA.
+- CNIL, [Chatbots : les conseils de la CNIL](https://www.cnil.fr/fr/chatbots-les-conseils-de-la-cnil-pour-respecter-les-droits-des-personnes) : règles à suivre quand un assistant traite des données personnelles.
+
 ### Voix : Web Speech API du navigateur
 
 | Critères | Web Speech API (navigateur) | Service de transcription côté serveur (Whisper ou équivalent) |
@@ -94,7 +100,7 @@ Pourquoi ?
 | **Coût** | **Nul :** intégré au navigateur. | Payant à l'usage, en plus de l'hébergement. |
 | **Données** | **Reste dans le navigateur :** aucune donnée de plus chez nous. | Audio envoyé à un tiers : sous-traitant à déclarer. |
 | **Code à écrire** | **Aucun serveur :** `SpeechRecognition` et `speechSynthesis` en quelques lignes. | Un endpoint, un stockage temporaire et une gestion d'erreurs à ajouter. |
-| **Compatibilité** | Bonne, sauf Firefox (pas de reconnaissance vocale). | Identique partout, mais dépend du réseau. |
+| **Compatibilité** | Bonne : présente sur Chrome, Edge et Safari. Sur Firefox, la reconnaissance vocale reste limitée. | Identique partout, mais dépend du réseau. |
 
 **Le verdict pour le projet : Web Speech API**  
 Pourquoi ? Reconnaissance (`SpeechRecognition`) pour poser la question, synthèse (`speechSynthesis`) pour lire la réponse. C'est intégré au navigateur, gratuit, sans dépendance ni serveur à ajouter.
@@ -103,10 +109,17 @@ Pourquoi ? Reconnaissance (`SpeechRecognition`) pour poser la question, synthès
 
 **Limites acceptées :**
 
-- La reconnaissance passe par le service du navigateur (Google pour Chrome, Apple pour Safari). C'est dit à l'utilisateur au premier usage du micro : « La voix passe par le service de reconnaissance de ton navigateur. »
-- Firefox n'a pas de reconnaissance vocale : le bouton Micro y est grisé.
+- Chaque navigateur choisit comment il transcrit la voix. Certains le font sur l'appareil, d'autres via un service en ligne. C'est dit à l'utilisateur au premier usage du micro : « La voix passe par le service de reconnaissance de ton navigateur. »
+- Si le navigateur ne sait pas reconnaître la voix, le bouton Micro est grisé.
 - Le texte reste le mode par défaut. La voix est un plus, pas un passage obligé.
 - La synthèse vocale fonctionne en local, sur tous les navigateurs courants.
+
+**Sources :**
+
+- MDN, [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) : interface de reconnaissance vocale.
+- MDN, [SpeechSynthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) : interface de synthèse vocale.
+- MDN, [Using the Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) : exemples et limites par navigateur.
+- MDN, [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) : compatibilité des navigateurs.
 
 ### Route restante : géolocalisation et itinéraire Google Maps
 
@@ -131,6 +144,14 @@ Pourquoi ?
 - La position est envoyée à Google pour le calcul. C'est cohérent avec l'usage de Google Maps déjà fait par l'app.
 - Il faut du réseau, sinon l'assistant le dit.
 - Il faut une clé API Google, gardée côté serveur et appelée par Spring Boot, jamais exposée dans le front.
+
+**Sources :**
+
+- MDN, [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) : `navigator.geolocation`, accord de l'utilisateur.
+- W3C, [Geolocation API Specification](https://www.w3.org/TR/geolocation/) : standard et règle de consentement.
+- Google Maps Platform, [Routes API](https://developers.google.com/maps/documentation/routes) : calcul d'itinéraire.
+- Google Maps Platform, [Security guidance](https://developers.google.com/maps/api-security-best-practices) : les clés d'API web restent un secret partagé entre le serveur et Google, jamais dans le code du navigateur.
+- Google Maps Platform, [Tarifs Google Maps Platform](https://developers.google.com/maps/billing-and-pricing/pricing#routes) : 10 000 requêtes d'itinéraire gratuites par mois, puis 5 $ pour 1 000.
 
 **Articulation avec Leaflet :** les deux outils ne font pas la même chose. Leaflet et OpenStreetMap affichent la carte et donnent le nom du lieu du selfie. Google Maps calcule l'itinéraire et ouvre la navigation. La clé Google ne sort pas du serveur.
 
