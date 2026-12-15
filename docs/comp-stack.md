@@ -162,7 +162,7 @@ Pourquoi ?
 
 La conversation n'est ni enregistrée en base ni conservée dans le navigateur : elle est effacée à la fermeture de l'assistant. Il n'y a donc aucune nouvelle donnée personnelle à stocker, ni table MySQL à ajouter.
 
-### Récapitulatif de l'assistant
+### Récapitulatif du chatbot
 
 | Besoin | Techno | Raison principale |
 | -: | :- | :- |
@@ -172,3 +172,30 @@ La conversation n'est ni enregistrée en base ni conservée dans le navigateur :
 | Position | `navigator.geolocation` | Standard du navigateur |
 | Route restante | Itinéraire Google Maps via Spring Boot | Cohérent avec le guidage existant, clé protégée |
 | Données de réponse | Endpoints Spring Boot existants + MySQL | Rien de nouveau à stocker |
+
+### Exemples réels liés aux justifications
+
+Ce tableau relie chaque justification à un exemple réel. La dernière colonne dit ce que l'exemple ne prouve pas.
+
+| Justification | Exemple d'application | Comment ça marche | Limite de l'exemple |
+| -: | :- | :- | :- |
+| **Confidentialité** (pas de données à un service d'IA) | SNCF Connect & Tech, Tock | Tock est open source (Apache-2.0). SNCF indique qu'il donne la maîtrise de « où vont les données, quels serveurs ou LLM utiliser ». Il peut être installé sur ses propres serveurs (Docker, Kubernetes). | Tock reste côté serveur. Notre choix garde les données dans le navigateur. |
+| **Juste par construction** (réponses calculées) | KLM, BlueBot BB | Dialogflow reconnaît l'intention. Le bot est relié au CRM de KLM pour la réservation et utilise la météo pour le service de valise. | Le bot peut passer à un humain. Notre choix calcule la réponse à partir de nos données. |
+| **Sans coût ni clé** | PocketPal AI | Application open source (MIT) qui exécute les modèles sur le téléphone, sans service cloud ni API payante. | Il faut télécharger un modèle et utiliser le calcul du téléphone. Notre choix n'utilise pas de modèle. |
+| **Rapide et hors ligne** | Klarna (rapidité) ; PocketPal AI (hors ligne) | Klarna : résolution en moins de 2 min contre 11 min avant. PocketPal AI : fonctionne sans internet après le téléchargement du modèle, les données restent sur le téléphone. | Klarna dépend d'OpenAI, un service tiers. PocketPal utilise un modèle lourd. Notre choix répond à partir de données déjà chargées. |
+| **Testable** | Intercom Fin | Intercom propose des tests par lots, une notation des réponses et une inspection des sources avant la mise en ligne. | Ce sont des tests de réponses IA, pas des tests unitaires. |
+| **Limite acceptée** (questions prévues) | KLM, BlueBot BB | Bot à intentions Dialogflow pour réserver et préparer une valise. Si le bot ne sait pas répondre, un agent humain prend le relais via le CRM. | Notre assistant n'a pas d'agent humain. Il affiche la liste de ce qu'il sait faire. |
+| **Évolution possible** (outils à une IA) | SNCF Connect & Tech, Tock | SNCF a intégré l'IA générative dans son chatbot public via Tock. La source parle de « combiner les technologies » pour « garder le contrôle sur certaines réponses sans risques d'hallucinations ». | Le projet n'a aujourd'hui ni clé ni budget pour un LLM. |
+| **Voix** (Web Speech API gratuite et intégrée) | Azure Search OpenAI Demo (Microsoft) | Microsoft propose l'entrée et la sortie vocales avec `SpeechRecognition` et `SpeechSynthesis` du navigateur, ou avec Azure Speech. Il indique que les API du navigateur sont gratuites et disponibles sur la plupart des navigateurs. | Les API du navigateur sont moins puissantes que le cloud et ne marchent pas sur tous les couples navigateur/système. |
+| **Route** (position avec accord + cohérence avec Google Maps) | Clatri | Clatri affiche un itinéraire dans le chat et ouvre Google Maps pour naviguer. Il utilise la position seulement quand l'utilisateur la partage pour une durée choisie, et ne la stocke pas. | Clatri est une application de voyage. Notre projet garde l'appel côté Spring Boot avec la Routes API. |
+
+**Sources :**
+
+- SNCF Numérique, [Tock, la plateforme conversationnelle créée par SNCF Connect & Tech](https://numerique.sncf.com/actualites/tock-la-plateforme-conversationnelle-creee-par-sncf-connect-tech-seduit-de-plus-en-plus-a-lere-de-lia-generative) : maîtrise des données et des serveurs, IA générative et technologies traditionnelles.
+- Tock, [dépôt GitHub](https://github.com/theopenconversationkit/tock) : licence Apache-2.0, déploiement dans le cloud ou sur site, histoires déterministes et RAG.
+- Google Cloud, [KLM builds booking and packing bot 'BB' with Dialogflow](https://docs.cloud.google.com/dialogflow/docs/case-studies/klm) : NLU Dialogflow, CRM, réservation, météo et transfert à un agent humain.
+- PocketPal AI, [dépôt GitHub](https://github.com/a-ghorbani/pocketpal-ai) : licence MIT, traitement sur le téléphone, fonctionnement sans internet.
+- Klarna, [Klarna AI assistant handles two-thirds of customer service chats in its first month](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month) : assistant OpenAI, moins de 2 min contre 11 min.
+- Intercom, [Fin AI Agent explained](https://www.intercom.com/help/en/articles/7120684-fin-ai-agent-explained) : tests par lots, notation des réponses et inspection des sources.
+- Microsoft Community Hub, [Add speech input & output to your app with the free browser APIs](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/add-speech-input--output-to-your-app-with-the-free-browser-apis/4358834) : `SpeechRecognition` et `SpeechSynthesis` dans le navigateur, limites et option cloud Azure Speech.
+- Clatri, [Maps and places](https://docs.clatri.com/en/space/maps) : itinéraire dans le chat, lien vers Google Maps, position partagée seulement avec accord et non stockée.
