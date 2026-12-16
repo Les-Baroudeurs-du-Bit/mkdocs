@@ -5,16 +5,16 @@
 <div class="ci-carte">
   <img class="ci-mascotte" src="../Images/jeremia.png" alt="JeremIA, la mascotte des Baroudeurs">
   <p class="ci-bulle">Bonjour ! Sur cette page vous trouverez tous les détails nécessaires sur notre utilisation de l'intelligence artificielle.</p>
-  <div class="ci-compteur" role="img" aria-label="443 406 196 tokens"><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre">4</span><span class="ci-chiffre">4</span><span class="ci-chiffre">3</span><span class="ci-chiffre">4</span><span class="ci-chiffre">0</span><span class="ci-chiffre">6</span><span class="ci-chiffre">1</span><span class="ci-chiffre">9</span><span class="ci-chiffre ci-dernier">6</span></div>
-  <p class="ci-total"><strong>443 406 196</strong> tokens au total, dont <strong>443 215 333</strong> exacts et <strong>190 863</strong> estimés.</p>
-  <p class="ci-maj">Dernier envoi reçu le 16 décembre 2026 à 13:59. Cette page est mise à jour toutes les heures à partir du Compteur IA de l'équipe.</p>
+  <div class="ci-compteur" role="img" aria-label="445 723 149 tokens"><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre">4</span><span class="ci-chiffre">4</span><span class="ci-chiffre">5</span><span class="ci-chiffre">7</span><span class="ci-chiffre">2</span><span class="ci-chiffre">3</span><span class="ci-chiffre">1</span><span class="ci-chiffre">4</span><span class="ci-chiffre ci-dernier">9</span></div>
+  <p class="ci-total"><strong>445 723 149</strong> tokens au total, dont <strong>445 532 286</strong> exacts et <strong>190 863</strong> estimés.</p>
+  <p class="ci-maj">Dernier envoi reçu le 16 décembre 2026 à 14:03. Cette page est mise à jour toutes les heures à partir du Compteur IA de l'équipe.</p>
 </div>
 
 ## Par Baroudeur
 
 | Baroudeur | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| Baroudeur Nathan | 443 215 409 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Baroudeur Nathan | 445 532 362 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Utilisation Antérieure | 190 770 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Baroudeur Nathaniel | 17 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 
@@ -22,7 +22,7 @@
 
 | Outil | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| Claude Code | 443 215 333 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| Claude Code | 445 532 286 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | Figma Make | 131 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Gemini | 43 370 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Gemini et Copilot | 16 000 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
@@ -32,13 +32,17 @@
 
 | Modèle | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| claude-opus-5-5 | 441 768 346 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| claude-opus-5-5 | 444 085 299 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | claude-sonnet-5-5 | 1 073 177 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | claude-haiku-5-5 | 373 810 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | inconnu | 147 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | gemini-pro | 42 900 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | gemini-flash | 470 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | inconnu (web) | 93 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+
+## Historique des envois
+
+<ul class="ci-historique" tabindex="0" aria-label="Historique des envois"><li class="ci-jour">mercredi 16 décembre</li><li><time>14:03</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>2 316 953</b></li><li><time>13:59</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>663 707</b></li><li><time>11:12</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>436 139</b></li><li><time>11:11</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>2 694 687</b></li><li><time>11:07</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>1 521 574</b></li><li><time>10:09</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>868 365</b></li><li><time>10:04</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Baroudeur Nathaniel <span>avec Gemini (web), inconnu (web)</span></span><b>17</b></li><li><time>10:03</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Gemini (web), inconnu (web)</span></span><b>76</b></li><li><time>10:03</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>842 724</b></li><li><time>09:26</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-sonnet-5-5</span></span><b>1 073 177</b></li><li><time>09:26</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-haiku-5-5</span></span><b>373 810</b></li><li><time>09:26</time><i class="ci-exact" title="exact"></i><span class="ci-quoi">Baroudeur Nathan <span>avec Claude Code, claude-opus-5-5</span></span><b>434 741 150</b></li><li><time>09:26</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Utilisation Antérieure <span>avec Gemini, gemini-flash</span></span><b>470</b></li><li><time>09:26</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Utilisation Antérieure <span>avec Gemini, gemini-pro</span></span><b>42 900</b></li><li><time>09:26</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Utilisation Antérieure <span>avec Figma Make, inconnu</span></span><b>131 400</b></li><li><time>09:26</time><i class="ci-estime" title="estimé"></i><span class="ci-quoi">Utilisation Antérieure <span>avec Gemini et Copilot, inconnu</span></span><b>16 000</b></li></ul>
 
 ## Comment c'est compté
 
