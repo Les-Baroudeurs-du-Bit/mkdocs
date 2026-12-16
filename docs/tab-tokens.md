@@ -1,18 +1,47 @@
-# Tableau de suivi des tokens
+# Suivi des tokens
 
-| Agent | Nb Tokens | Commentaire |
-| -: | :-: | :- |
-| Figma Make | 30 000 | Génération d’une maquette pour la partie réservation d’hôtel : Le prompt est trop général, pas assez précis, donc la maquette comprend des fonctionnalités qui ne sont pas nécessaires au bon fonctionnement de l’application. |
-| Gemini Pro | 1 200 | Aide à l’écriture d’un prompt à donner à Figma Make afin de générer une bonne maquette pour la partie Réservation d’un hôtel.  |
-| Figma Make | 50 000 | Génération de la maquette |
-| Gemini Pro | 1 200 | Aide à l’écriture d’un prompt à donner à Figma Make afin de générer une maquette du formulaire de réservation d’un l’hôtel. |
-| Figma Make | 30 000 | Génération de la maquette avec un prompt détaillé et personnalisé. Les fonctionnalités souhaitées sont implémentées. |
-| Gemini Pro | 4 000 | Assistance pour la connexion en SSH au serveur de l’IUT et création de la database avec MariaDB sur VScode. |
-| Gemini Pro | 1 500 | Challenger l’IA sur le story mapping. |
-| Gemini Pro | 15 000 | Aide à la réalisation d’un squelette PWA du formulaire de réservation d’un hôtel |
-| Figma Make | 8 000 | Modification de la maquette avec charte graphique |
-| Gemini, copilot | 16 000 | Aide à la réalisation du squelette du formulaire de réservation d'un hotêl |
-| Figma Make | 13 400 | Modification de la maquette pour réaliser un scénario, ajout d'une page d'accueil et l'enregistrement et affichage des réservations |
-| Gemini Pro | 20 000 | Travailler le squelette de l'appli sur les cas limites (ex : saisie des dates) + refacto globale pour la qualité de code |
-| Gemini Flash | 470 | Recherche sur les applications déjà existantes de road trip et leur technologie |
-| Claude Code Opus 5.5 | 25 000 000 | Refection entière de la maquette à partir de la rédaction des stories |
+<!-- Page générée automatiquement par le Compteur IA (publier-mkdocs.js) : toute modification à la main sera écrasée. -->
+
+<div class="ci-carte">
+  <img class="ci-mascotte" src="../Images/jeremia.png" alt="JeremIA, la mascotte des Baroudeurs">
+  <p class="ci-bulle">Baroudeur Nathan ouvre la route avec <strong>439 620 638</strong> tokens.</p>
+  <div class="ci-compteur" role="img" aria-label="439 811 425 tokens"><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre">4</span><span class="ci-chiffre">3</span><span class="ci-chiffre">9</span><span class="ci-chiffre">8</span><span class="ci-chiffre">1</span><span class="ci-chiffre">1</span><span class="ci-chiffre">4</span><span class="ci-chiffre">2</span><span class="ci-chiffre ci-dernier">5</span></div>
+  <p class="ci-total"><strong>439 811 425</strong> tokens au total, dont <strong>439 620 562</strong> exacts et <strong>190 863</strong> estimés.</p>
+  <p class="ci-maj">Dernier envoi reçu le 16 décembre 2026 à 11:08. Cette page est mise à jour toutes les heures à partir du Compteur IA de l'équipe.</p>
+</div>
+
+## Par Baroudeur
+
+| Baroudeur | Tokens | Part exacte / estimée |
+| :- | -: | :- |
+| Baroudeur Nathan | 439 620 638 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Utilisation Antérieure | 190 770 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Baroudeur Nathaniel | 17 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+
+## Par outil
+
+| Outil | Tokens | Part exacte / estimée |
+| :- | -: | :- |
+| Claude Code | 439 620 562 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| Figma Make | 131 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Gemini | 43 370 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Gemini et Copilot | 16 000 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Gemini (web) | 93 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+
+## Par modèle
+
+| Modèle | Tokens | Part exacte / estimée |
+| :- | -: | :- |
+| claude-opus-5-5 | 438 173 575 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| claude-sonnet-5-5 | 1 073 177 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| claude-haiku-5-5 | 373 810 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| inconnu | 147 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| gemini-pro | 42 900 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| gemini-flash | 470 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| inconnu (web) | 93 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+
+## Comment c'est compté
+
+- **Exact** (barre pleine) : Claude Code, Copilot dans VS Code et Antigravity donnent leur nombre de tokens réel.
+- **Estimé** (barre hachurée) : pour les chats web (Gemini, Claude, DeepSeek…) et FreeBuff, le texte affiché est converti en tokens (environ 3,5 caractères par token).
+- **Utilisation Antérieure** : le tableau tenu à la main avant la mise en place du compteur.
