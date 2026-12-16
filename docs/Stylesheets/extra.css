@@ -52,3 +52,20 @@
   .md-typeset .ci-bulle { right: 6.6rem; left: 0; top: -8.4rem; max-width: none; font-size: .68rem; }
   .ci-barre { width: 7rem; }
 }
+.md-typeset ul.ci-historique {
+  list-style: none; margin: 0 0 1.5rem; padding: 0 .8rem .4rem; max-height: 26rem; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid #E5E7EB; border-radius: 14px; background: #FBFAF7; font-size: .7rem;
+}
+.md-typeset ul.ci-historique li {
+  display: grid; grid-template-columns: 3rem .55rem minmax(0, 1fr) auto; gap: .6rem; align-items: center;
+  margin: 0; padding: .45rem 0; border-top: 1px solid #ECEEF0;
+}
+.md-typeset ul.ci-historique li.ci-jour {
+  display: block; position: sticky; top: 0; z-index: 1; padding: .6rem 0 .4rem; border-top: 0;
+  background: #FBFAF7; box-shadow: 0 1px 0 #ECEEF0; font-weight: 700; color: #4B575F;
+}
+.md-typeset ul.ci-historique time { color: #4B575F; font-variant-numeric: tabular-nums; }
+.md-typeset ul.ci-historique i { width: .55rem; height: .55rem; border-radius: 2px; }
+.md-typeset ul.ci-historique .ci-quoi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-typeset ul.ci-historique .ci-quoi span { color: #4B575F; }
+.md-typeset ul.ci-historique b { font-variant-numeric: tabular-nums; }
