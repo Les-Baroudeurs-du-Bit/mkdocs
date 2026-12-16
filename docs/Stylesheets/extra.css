@@ -47,8 +47,8 @@
 .ci-exact { background: #B51621; }
 .ci-estime { background: repeating-linear-gradient(135deg, #B51621 0 4px, #F2C6C9 4px 7px); }
 @media (max-width: 60em) {
-  .ci-carte { padding: 2.6rem 1rem 1rem; margin-top: 7rem; }
+  .ci-carte { padding: 2.6rem 1rem 1rem; margin-top: 9rem; }
   .md-typeset .ci-mascotte { height: 9.5rem; top: -7rem; right: .6rem; }
-  .md-typeset .ci-bulle { right: 7.5rem; top: -5rem; max-width: calc(100% - 8.5rem); }
+  .md-typeset .ci-bulle { right: 6.6rem; left: 0; top: -8.4rem; max-width: none; font-size: .68rem; }
   .ci-barre { width: 7rem; }
 }
