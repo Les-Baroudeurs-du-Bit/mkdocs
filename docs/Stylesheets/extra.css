@@ -20,3 +20,35 @@
   margin-top: 0.4em;
   padding-left: 3.5rem !important; 
 }
+/* ---- Suivi des tokens (page générée par le Compteur IA) ---- */
+.ci-carte {
+  position: relative; margin: 8.5rem 0 1.5rem; padding: 3.2rem 1.4rem 1.2rem;
+  border: 1px solid #E5E7EB; border-radius: 18px;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(181, 22, 33, .09), transparent 55%),
+              radial-gradient(90% 120% at 100% 100%, rgba(217, 142, 31, .12), transparent 60%), #FBFAF7;
+}
+.md-typeset .ci-mascotte { position: absolute; right: 1.2rem; top: -9.5rem; height: 12.5rem; filter: drop-shadow(0 10px 10px rgba(70, 18, 22, .2)); }
+.md-typeset .ci-bulle {
+  position: absolute; right: 10.5rem; top: -6.2rem; max-width: 17rem; margin: 0; padding: .6rem .9rem;
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 16px 16px 4px 16px; font-size: .75rem; line-height: 1.4;
+}
+.md-typeset .ci-bulle strong { color: #B51621; }
+.ci-compteur { display: inline-flex; gap: 4px; padding: 7px; border-radius: 12px; background: linear-gradient(#2a1214, #3b1a1d); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6); }
+.ci-chiffre {
+  width: 1.15em; padding: .1em 0; text-align: center; border-radius: 6px;
+  font: 700 clamp(.8rem, calc((100vw - 8.5rem) / 14), 2.1rem)/1.1 "Roboto Condensed", Roboto, Arial, sans-serif; color: #1F2328;
+  background: linear-gradient(#fff 0%, #ECE8E1 48%, #fff 52%, #F3F0EA 100%);
+}
+.ci-chiffre.ci-vide { color: #CFC9C0; }
+.ci-chiffre.ci-dernier { color: #fff; background: linear-gradient(#C8202C 0%, #A3121C 48%, #B51621 52%, #8B0E17 100%); }
+.md-typeset .ci-total { margin: .8rem 0 .2rem; }
+.md-typeset .ci-maj { margin: 0; font-size: .7rem; color: #4B575F; }
+.ci-barre { display: flex; width: 12rem; max-width: 100%; height: 8px; border-radius: 4px; background: #ECEEF0; overflow: hidden; }
+.ci-exact { background: #B51621; }
+.ci-estime { background: repeating-linear-gradient(135deg, #B51621 0 4px, #F2C6C9 4px 7px); }
+@media (max-width: 60em) {
+  .ci-carte { padding: 2.6rem 1rem 1rem; margin-top: 7rem; }
+  .md-typeset .ci-mascotte { height: 9.5rem; top: -7rem; right: .6rem; }
+  .md-typeset .ci-bulle { right: 7.5rem; top: -5rem; max-width: calc(100% - 8.5rem); }
+  .ci-barre { width: 7rem; }
+}
