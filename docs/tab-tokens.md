@@ -4,9 +4,9 @@
 
 <div class="ci-carte">
   <img class="ci-mascotte" src="../Images/jeremia.png" alt="JeremIA, la mascotte des Baroudeurs">
-  <p class="ci-bulle">Baroudeur Nathan ouvre la route avec <strong>439 620 638</strong> tokens.</p>
-  <div class="ci-compteur" role="img" aria-label="439 811 425 tokens"><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre">4</span><span class="ci-chiffre">3</span><span class="ci-chiffre">9</span><span class="ci-chiffre">8</span><span class="ci-chiffre">1</span><span class="ci-chiffre">1</span><span class="ci-chiffre">4</span><span class="ci-chiffre">2</span><span class="ci-chiffre ci-dernier">5</span></div>
-  <p class="ci-total"><strong>439 811 425</strong> tokens au total, dont <strong>439 620 562</strong> exacts et <strong>190 863</strong> estimés.</p>
+  <p class="ci-bulle">Baroudeur Nathan ouvre la route avec <strong>439 822 669</strong> tokens.</p>
+  <div class="ci-compteur" role="img" aria-label="440 013 456 tokens"><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre ci-vide">0</span><span class="ci-chiffre">4</span><span class="ci-chiffre">4</span><span class="ci-chiffre">0</span><span class="ci-chiffre">0</span><span class="ci-chiffre">1</span><span class="ci-chiffre">3</span><span class="ci-chiffre">4</span><span class="ci-chiffre">5</span><span class="ci-chiffre ci-dernier">6</span></div>
+  <p class="ci-total"><strong>440 013 456</strong> tokens au total, dont <strong>439 822 593</strong> exacts et <strong>190 863</strong> estimés.</p>
   <p class="ci-maj">Dernier envoi reçu le 16 décembre 2026 à 11:08. Cette page est mise à jour toutes les heures à partir du Compteur IA de l'équipe.</p>
 </div>
 
@@ -14,7 +14,7 @@
 
 | Baroudeur | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| Baroudeur Nathan | 439 620 638 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
+| Baroudeur Nathan | 439 822 669 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Utilisation Antérieure | 190 770 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Baroudeur Nathaniel | 17 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 
@@ -22,7 +22,7 @@
 
 | Outil | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| Claude Code | 439 620 562 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| Claude Code | 439 822 593 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | Figma Make | 131 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Gemini | 43 370 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
 | Gemini et Copilot | 16 000 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
@@ -32,7 +32,7 @@
 
 | Modèle | Tokens | Part exacte / estimée |
 | :- | -: | :- |
-| claude-opus-5-5 | 438 173 575 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
+| claude-opus-5-5 | 438 375 606 | <span class="ci-barre"><span class="ci-exact" style="width:100.0%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | claude-sonnet-5-5 | 1 073 177 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | claude-haiku-5-5 | 373 810 | <span class="ci-barre"><span class="ci-exact" style="width:1.5%"></span><span class="ci-estime" style="width:0%"></span></span> |
 | inconnu | 147 400 | <span class="ci-barre"><span class="ci-exact" style="width:0%"></span><span class="ci-estime" style="width:1.5%"></span></span> |
