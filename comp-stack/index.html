@@ -1,0 +1,1238 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Les-Baroudeurs-du-Bit.github.io/mkdocs/comp-stack/">
+      
+      
+        <link rel="prev" href="../tab-comparatifs/">
+      
+      
+        <link rel="next" href="../tab-tokens/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Analyse Stack - Documentation du projet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Arial:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Arial";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../Stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analyse-detaillee-des-technologies" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="Documentation du projet" class="md-header__button md-logo" aria-label="Documentation du projet" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation du projet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Analyse Stack
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentation du projet" class="md-nav__button md-logo" aria-label="Documentation du projet" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentation du projet
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deroulement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Déroulement du projet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../orga-methodo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organisation du projet et méthodologie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tab-comparatifs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparaison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse Stack
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyse Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synthese-de-la-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthèse de la Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#justification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Justification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Justification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frontend-vuejs-vs-reactjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend : Vue.js vs React.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-java-spring-boot-vs-nodejs-expressjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend : Java Spring Boot vs Node.js &amp; Express.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-de-donnees-mysql-sql-vs-mongodb-nosql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base de données : MySQL (SQL) vs MongoDB (NoSQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-de-geolocalisation-cartographie-mapbox-vs-openstreetmap-nominatim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API de Géolocalisation &amp; Cartographie : Mapbox vs OpenStreetMap (Nominatim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assistant-du-tableau-de-bord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assistant du tableau de bord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assistant du tableau de bord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comprehension-de-la-question-mots-cles-dans-le-front" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhension de la question : mots-clés dans le front
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voix-web-speech-api-du-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voix : Web Speech API du navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-restante-geolocalisation-et-itineraire-google-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route restante : géolocalisation et itinéraire Google Maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-qui-nest-pas-stocke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qui n'est pas stocké
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recapitulatif-de-lassistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif de l'assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tab-tokens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Suivi des tokens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modeles-ia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparaison des modèles d'IA utilisés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../story-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Story Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RGPD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RGPD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synthese-de-la-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthèse de la Stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#justification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Justification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Justification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frontend-vuejs-vs-reactjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frontend : Vue.js vs React.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backend-java-spring-boot-vs-nodejs-expressjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backend : Java Spring Boot vs Node.js &amp; Express.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-de-donnees-mysql-sql-vs-mongodb-nosql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base de données : MySQL (SQL) vs MongoDB (NoSQL)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-de-geolocalisation-cartographie-mapbox-vs-openstreetmap-nominatim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API de Géolocalisation &amp; Cartographie : Mapbox vs OpenStreetMap (Nominatim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assistant-du-tableau-de-bord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assistant du tableau de bord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assistant du tableau de bord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comprehension-de-la-question-mots-cles-dans-le-front" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compréhension de la question : mots-clés dans le front
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voix-web-speech-api-du-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voix : Web Speech API du navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-restante-geolocalisation-et-itineraire-google-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route restante : géolocalisation et itinéraire Google Maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-qui-nest-pas-stocke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qui n'est pas stocké
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recapitulatif-de-lassistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récapitulatif de l'assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="analyse-detaillee-des-technologies">Analyse détaillée des technologies</h1>
+<h2 id="synthese-de-la-stack">Synthèse de la Stack</h2>
+<pre><code>[ Frontend PWA ]           Vue.js (Vite + Pinia) + Leaflet (Cartes)
+        │  
+        ▼ (REST / JSON + JWT)
+[ Backend API ]            Spring Boot (Java 17/21) + Spring Security
+         │
+        ▼ (JDBC / JPA Hibernate)
+[ Base de Données ]      MySQL 8.0 sur MariaDB
+         │
+[ Infrastructure ]             Docker (Conteneurisation) + GitLab CI/CD
+</code></pre>
+<p>Cette combinaison allie la rapidité d'exécution front-end (Vue.js pour une PWA réactive et simple à mettre en cache hors-ligne) à la rigueur logicielle back-end (Spring Boot et MySQL pour la robustesse des données et l'application stricte des Design Patterns).</p>
+<h2 id="justification">Justification</h2>
+<h3 id="frontend-vuejs-vs-reactjs">Frontend : Vue.js vs React.js</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">Vue.js (avec Vite)</th>
+<th style="text-align: left;">React.js (avec Vite / Next.js)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Intégration PWA &amp; Offline</strong></td>
+<td style="text-align: left;"><strong>Excellent :</strong> L'outillage (vite-plugin-pwa) est fluide et génère le Service Worker et le manifeste avec une configuration minimale.</td>
+<td style="text-align: left;"><strong>Très bonne :</strong> Nécessite souvent un peu plus de configuration manuelle ou des dépendances tierces (ex: Workbox configuré sur-mesure).</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Courbe d'apprentissage &amp; Vélocité Agile</strong></td>
+<td style="text-align: left;"><strong>Rapide :</strong> La séparation claire template/script/style (Single File Components) facilite la répartition des tâches au sein d'une équipe.</td>
+<td style="text-align: left;"><strong>Moyenne :</strong> Le paradigme JSX et la gestion fine des re-renders demandent une rigueur accrue pour éviter les fuites de performances.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Gestion d'état global (Offline cache)</strong></td>
+<td style="text-align: left;"><strong>Très fluide :</strong> Pinia offre une gestion de store typée, intuitive et facilement synchronisable avec IndexedDB.</td>
+<td style="text-align: left;"><strong>Très robuste :</strong> Redux Toolkit ou TanStack Query sont puissants mais introduisent du code boilerplate plus lourd.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : Vue.js</strong><br />
+Pourquoi ? Pour un projet où les délais sont rythmés par des sprints agiles, Vue.js offre un ratio vélocité/qualité optimal. Son écosystème avec Vite permet de configurer le mode hors-ligne (Service Worker + mise en cache des cartes et plannings) sans complexité accidentelle, tout en garantissant un code propre et maintenable.</p>
+<h3 id="backend-java-spring-boot-vs-nodejs-expressjs">Backend : Java Spring Boot vs Node.js &amp; Express.js</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">Spring Boot (Java)</th>
+<th style="text-align: left;">Node.js (Express.js)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Architecture &amp; Bonnes Pratiques</strong></td>
+<td style="text-align: left;"><strong>Très structurée :</strong> Impose naturellement une architecture en couches (Controller, Service, Repository, DTO), des interfaces et l'injection de dépendances.</td>
+<td style="text-align: left;"><strong>Très libre :</strong> Flexible, mais le manque de cadre strict peut mener à du code spaghetti ou à des disparités de style selon les développeurs.</td>
+</tr>
+<tr>
+<td style="text-align: right;">Typage &amp; Fiabilité</td>
+<td style="text-align: left;"><strong>Typage fort (Java) :</strong> Détecte la majorité des erreurs à la compilation, idéal pour sécuriser les calculs financiers (budget/caisse commune).</td>
+<td style="text-align: left;"><strong>Faible (JavaScript) :</strong> à moins d'utiliser TypeScript. Les erreurs d'inattention peuvent survenir au moment de l'exécution.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Homogénéité de la Stack</strong></td>
+<td style="text-align: left;">Deux langages différents entre front et back (Java et JS/TS), demandant de la polyvalence.</td>
+<td style="text-align: left;">Stack 100% JavaScript/TypeScript de bout en bout (partage potentiel de types et validation de schémas).</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Performance &amp; I/O</strong></td>
+<td style="text-align: left;">Modèle multithread robuste, un peu plus lourd au démarrage et en mémoire.</td>
+<td style="text-align: left;">Modèle asynchrone non-bloquant (Event Loop), très léger et idéal pour le streaming de médias ou les websockets.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : Spring Boot</strong><br />
+Pourquoi ? Le cahier des charges insiste sur la qualité du code et les bonnes pratiques d'ingénierie logicielle. Spring Boot impose un cadre industriel rigoureux (séparation nette des responsabilités, gestion stricte des entités pour le budget et la sécurité via Spring Security / JWT). C'est le choix le plus convaincant pour démontrer la maîtrise d'un cycle de développement logiciel complet.</p>
+<h3 id="base-de-donnees-mysql-sql-vs-mongodb-nosql">Base de données : MySQL (SQL) vs MongoDB (NoSQL)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">MySQL</th>
+<th style="text-align: left;">MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Cohérence des données (Transactions ACID)</strong></td>
+<td style="text-align: left;"><strong>Totale :</strong> Gestion irréprochable des clés étrangères, intégrité référentielle native.</td>
+<td style="text-align: left;"><strong>Éventuelle :</strong> Moins adapté nativement aux calculs de dettes croisées complexes entre membres d'un groupe.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Flexibilité des étapes du Road Trip</strong></td>
+<td style="text-align: left;"><strong>Rigide :</strong> Une étape avec hôtel, une étape avec visite et une étape "trajet" nécessitent soit plusieurs tables reliées, soit des colonnes nullables.</td>
+<td style="text-align: left;"><strong>Maximale :</strong> Chaque document d'étape peut avoir son propre schéma (notes libres, checklists, coordonnées, URLs d'images).</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Modélisation du voyage</strong></td>
+<td style="text-align: left;">Nécessite des tables d'association (Utilisateurs←→Voyages ←→ Étapes ←→Dépenses).</td>
+<td style="text-align: left;">Stocke un voyage complet sous forme de document JSON hiérarchique, très facile à requêter et à cacher en local.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : MySQL</strong><br />
+Pourquoi ? Même si MongoDB séduit par sa souplesse pour les étapes, l'application comporte des relations fortes et critiques : gestion des rôles (qui a le droit de modifier le road trip), caisse commune (qui doit quoi à qui), et liste des amis notifiés pour les selfies. Une base relationnelle avec des contraintes d'intégrité strictes évite les incohérences de données, notamment lors des synchronisations hors-ligne où deux utilisateurs pourraient modifier des plannings simultanément.</p>
+<h3 id="api-de-geolocalisation-cartographie-mapbox-vs-openstreetmap-nominatim">API de Géolocalisation &amp; Cartographie : Mapbox vs OpenStreetMap (Nominatim)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">Mapbox API</th>
+<th style="text-align: left;">OpenStreetMap (Nominatim / Leaflet)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Reverse Geocoding (Coordonnées $\rightarrow$ Nom de lieu)</strong></td>
+<td style="text-align: left;"><strong>Très précis et rapide :</strong> Retourne des noms de lieux clairs et touristiques (ex: Château de Neuschwanstein).</td>
+<td style="text-align: left;"><strong>Variable :</strong> Dépend des contributions communautaires, parfois verbeux ou imprécis selon les zones rurales.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Coût &amp; Quotas</strong></td>
+<td style="text-align: left;">Modèle freemium (généreux au début, mais carte bancaire et facturation au-delà des quotas).</td>
+<td style="text-align: left;"><strong>100% gratuit et Open Source :</strong> Idéal pour un projet universitaire, mais soumis à une limite stricte de débit (1 requête/seconde max pour Nominatim).</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Rendu cartographique PWA</strong></td>
+<td style="text-align: left;">SDK vectoriel très fluide et interactif, rendu esthétique sur mobile et PC.</td>
+<td style="text-align: left;">Excellente intégration avec la librairie Leaflet.js, très légère pour une PWA mobile.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : OpenStreetMap (Leaflet + Nominatim)</strong><br />
+Pourquoi ? Dans le cadre d'une SAE, privilégier une solution open source sans risque de dépassement de facturation est un choix responsable. Pour la fonctionnalité du selfie quotidien (une requête par jour par voyageur), la limite de débit de Nominatim n'est absolument pas un problème, et la légèreté de la bibliothèque Leaflet sur mobile garantit une excellente fluidité dans la PWA.</p>
+<h2 id="assistant-du-tableau-de-bord">Assistant du tableau de bord</h2>
+<p>La cliente veut, sur le tableau de bord, un assistant qui répond à l'écrit comme à la voix à trois questions simples :</p>
+<ol>
+<li>Ce qu'il reste à payer aujourd'hui.</li>
+<li>La prochaine étape ou activité.</li>
+<li>La route qui reste à faire aujourd'hui.</li>
+</ol>
+<h3 id="comprehension-de-la-question-mots-cles-dans-le-front">Compréhension de la question : mots-clés dans le front</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Option étudiée</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>A. Mots-clés dans le front (Vue)</strong></td>
+<td style="text-align: left;"><strong>Retenue</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">B. IA générative avec outils (API Claude appelée par Spring Boot)</td>
+<td style="text-align: left;">Écartée</td>
+</tr>
+<tr>
+<td style="text-align: right;">C. Hybride (A, puis B si aucune intention n'est reconnue)</td>
+<td style="text-align: left;">Écartée</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : A, les mots-clés dans le front</strong><br />
+Pourquoi ?</p>
+<ul>
+<li><strong>Confidentialité :</strong> la question et les données de budget ne quittent pas l'app et notre serveur. Aucune donnée personnelle n'est confiée à un service d'IA, donc pas de sous-traitant de plus à déclarer au titre du RGPD.</li>
+<li><strong>Juste par construction :</strong> les questions demandées sont fermées. Une fois l'intention reconnue, la réponse est calculée à partir de nos données, sans risque d'erreur ou d'invention.</li>
+<li><strong>Sans coût ni clé :</strong> pas d'abonnement, pas de facturation à l'usage, pas de clé secrète à protéger.</li>
+<li><strong>Rapide et hors ligne :</strong> la réponse est immédiate. Le budget et la prochaine étape restent disponibles sans réseau, à partir des données déjà chargées, comme le reste de la PWA.</li>
+<li><strong>Testable :</strong> une table de mots-clés et trois fonctions de calcul se couvrent par des tests unitaires classiques, avec des résultats reproductibles.</li>
+</ul>
+<p><strong>Limite acceptée :</strong> l'assistant ne comprend que les questions prévues. Une question hors champ reçoit la liste de ce qu'il sait faire, et les suggestions cliquables guident l'utilisateur.</p>
+<p><strong>Évolution possible :</strong> les trois fonctions de calcul (budget du jour, prochaine étape, route restante) pourraient plus tard servir d'outils à une IA (option C) sans être réécrites, si le projet obtient une clé et que la confidentialité est traitée.</p>
+<p><strong>Sources :</strong></p>
+<ul>
+<li>CNIL, <a href="https://www.cnil.fr/fr/sous-traitant">Travailler avec un sous-traitant</a> : un prestataire qui traite des données pour notre compte doit être encadré par un contrat (article 28 du RGPD).</li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions">Déployer une IA générative</a> : vérifier ce qui sort de l'app avant d'appeler un service d'IA.</li>
+<li>CNIL, <a href="https://www.cnil.fr/fr/chatbots-les-conseils-de-la-cnil-pour-respecter-les-droits-des-personnes">Chatbots : les conseils de la CNIL</a> : règles à suivre quand un assistant traite des données personnelles.</li>
+</ul>
+<h3 id="voix-web-speech-api-du-navigateur">Voix : Web Speech API du navigateur</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">Web Speech API (navigateur)</th>
+<th style="text-align: left;">Service de transcription côté serveur (Whisper ou équivalent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Coût</strong></td>
+<td style="text-align: left;"><strong>Nul :</strong> intégré au navigateur.</td>
+<td style="text-align: left;">Payant à l'usage, en plus de l'hébergement.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Données</strong></td>
+<td style="text-align: left;"><strong>Reste dans le navigateur :</strong> aucune donnée de plus chez nous.</td>
+<td style="text-align: left;">Audio envoyé à un tiers : sous-traitant à déclarer.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Code à écrire</strong></td>
+<td style="text-align: left;"><strong>Aucun serveur :</strong> <code>SpeechRecognition</code> et <code>speechSynthesis</code> en quelques lignes.</td>
+<td style="text-align: left;">Un endpoint, un stockage temporaire et une gestion d'erreurs à ajouter.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Compatibilité</strong></td>
+<td style="text-align: left;">Bonne : présente sur Chrome, Edge et Safari. Sur Firefox, la reconnaissance vocale reste limitée.</td>
+<td style="text-align: left;">Identique partout, mais dépend du réseau.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : Web Speech API</strong><br />
+Pourquoi ? Reconnaissance (<code>SpeechRecognition</code>) pour poser la question, synthèse (<code>speechSynthesis</code>) pour lire la réponse. C'est intégré au navigateur, gratuit, sans dépendance ni serveur à ajouter.</p>
+<p><strong>Écartée :</strong> un service de transcription (Whisper ou équivalent) appelé par le backend. Il est payant, demande d'envoyer l'audio à un tiers et ajoute du code serveur.</p>
+<p><strong>Limites acceptées :</strong></p>
+<ul>
+<li>Chaque navigateur choisit comment il transcrit la voix. Certains le font sur l'appareil, d'autres via un service en ligne. C'est dit à l'utilisateur au premier usage du micro : « La voix passe par le service de reconnaissance de ton navigateur. »</li>
+<li>Si le navigateur ne sait pas reconnaître la voix, le bouton Micro est grisé.</li>
+<li>Le texte reste le mode par défaut. La voix est un plus, pas un passage obligé.</li>
+<li>La synthèse vocale fonctionne en local, sur tous les navigateurs courants.</li>
+</ul>
+<p><strong>Sources :</strong></p>
+<ul>
+<li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">SpeechRecognition</a> : interface de reconnaissance vocale.</li>
+<li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis">SpeechSynthesis</a> : interface de synthèse vocale.</li>
+<li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API">Using the Web Speech API</a> : exemples et limites par navigateur.</li>
+<li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API">Web Speech API</a> : compatibilité des navigateurs.</li>
+</ul>
+<h3 id="route-restante-geolocalisation-et-itineraire-google-maps">Route restante : géolocalisation et itinéraire Google Maps</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Critères</th>
+<th style="text-align: left;">Position réelle + itinéraire Google Maps</th>
+<th style="text-align: left;">Estimation à partir des seules étapes prévues</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>Justesse de la distance</strong></td>
+<td style="text-align: left;"><strong>Bonne :</strong> part de l'endroit où se trouve réellement le tripeur.</td>
+<td style="text-align: left;"><strong>Approximative :</strong> suppose que le tripeur est sur la dernière étape prévue.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Cohérence avec le reste de l'app</strong></td>
+<td style="text-align: left;"><strong>Totale :</strong> distance identique à celle que l'utilisateur verra ensuite dans Maps.</td>
+<td style="text-align: left;">Aucun lien avec le guidage existant.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Hors ligne</strong></td>
+<td style="text-align: left;">Non : du réseau, et l'assistant le dit.</td>
+<td style="text-align: left;">Oui, mais avec une distance fausse.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>Coût et clé</strong></td>
+<td style="text-align: left;">Clé API Google, gardée côté serveur, appelée par Spring Boot.</td>
+<td style="text-align: left;">Aucun.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le verdict pour le projet : <code>navigator.geolocation</code> + itinéraire Google Maps via Spring Boot</strong><br />
+Pourquoi ?</p>
+<ul>
+<li><strong>Position :</strong> API de géolocalisation du navigateur, avec l'accord de l'utilisateur, comme le demande déjà notre page RGPD.</li>
+<li><strong>Itinéraire :</strong> calcul Google Maps (Directions ou Routes API) depuis la position, par les étapes restantes du jour, jusqu'à l'hébergement du soir.</li>
+<li><strong>Cohérence :</strong> l'app guide déjà le tripeur avec Google Maps (« Y aller », mode navigation). La distance annoncée par l'assistant correspond donc à celle que l'utilisateur verra ensuite dans Maps.</li>
+</ul>
+<p><strong>Écartée :</strong> une estimation à partir des seules étapes prévues, sans GPS. Elle est plus simple et marche hors ligne, mais ignore l'endroit où se trouve réellement le tripeur.</p>
+<p><strong>Limites acceptées :</strong></p>
+<ul>
+<li>La position est envoyée à Google pour le calcul. C'est cohérent avec l'usage de Google Maps déjà fait par l'app.</li>
+<li>Il faut du réseau, sinon l'assistant le dit.</li>
+<li>Il faut une clé API Google, gardée côté serveur et appelée par Spring Boot, jamais exposée dans le front.</li>
+</ul>
+<p><strong>Sources :</strong></p>
+<ul>
+<li>MDN, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API">Geolocation API</a> : <code>navigator.geolocation</code>, accord de l'utilisateur.</li>
+<li>W3C, <a href="https://www.w3.org/TR/geolocation/">Geolocation API Specification</a> : standard et règle de consentement.</li>
+<li>Google Maps Platform, <a href="https://developers.google.com/maps/documentation/routes">Routes API</a> : calcul d'itinéraire.</li>
+<li>Google Maps Platform, <a href="https://developers.google.com/maps/api-security-best-practices">Security guidance</a> : les clés d'API web restent un secret partagé entre le serveur et Google, jamais dans le code du navigateur.</li>
+<li>Google Maps Platform, <a href="https://developers.google.com/maps/billing-and-pricing/pricing#routes">Tarifs Google Maps Platform</a> : 10 000 requêtes d'itinéraire gratuites par mois, puis 5 $ pour 1 000.</li>
+</ul>
+<p><strong>Articulation avec Leaflet :</strong> les deux outils ne font pas la même chose. Leaflet et OpenStreetMap affichent la carte et donnent le nom du lieu du selfie. Google Maps calcule l'itinéraire et ouvre la navigation. La clé Google ne sort pas du serveur.</p>
+<h3 id="ce-qui-nest-pas-stocke">Ce qui n'est pas stocké</h3>
+<p>La conversation n'est ni enregistrée en base ni conservée dans le navigateur : elle est effacée à la fermeture de l'assistant. Il n'y a donc aucune nouvelle donnée personnelle à stocker, ni table MySQL à ajouter.</p>
+<h3 id="recapitulatif-de-lassistant">Récapitulatif de l'assistant</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Besoin</th>
+<th style="text-align: left;">Techno</th>
+<th style="text-align: left;">Raison principale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">Comprendre la question</td>
+<td style="text-align: left;">Mots-clés dans le front (Vue)</td>
+<td style="text-align: left;">Confidentialité, exactitude, coût nul</td>
+</tr>
+<tr>
+<td style="text-align: right;">Écouter</td>
+<td style="text-align: left;">Web Speech API, <code>SpeechRecognition</code></td>
+<td style="text-align: left;">Intégrée au navigateur, gratuite</td>
+</tr>
+<tr>
+<td style="text-align: right;">Répondre à voix haute</td>
+<td style="text-align: left;">Web Speech API, <code>speechSynthesis</code></td>
+<td style="text-align: left;">Locale, gratuite</td>
+</tr>
+<tr>
+<td style="text-align: right;">Position</td>
+<td style="text-align: left;"><code>navigator.geolocation</code></td>
+<td style="text-align: left;">Standard du navigateur</td>
+</tr>
+<tr>
+<td style="text-align: right;">Route restante</td>
+<td style="text-align: left;">Itinéraire Google Maps via Spring Boot</td>
+<td style="text-align: left;">Cohérent avec le guidage existant, clé protégée</td>
+</tr>
+<tr>
+<td style="text-align: right;">Données de réponse</td>
+<td style="text-align: left;">Endpoints Spring Boot existants + MySQL</td>
+<td style="text-align: left;">Rien de nouveau à stocker</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
